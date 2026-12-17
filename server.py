@@ -161,4 +161,8 @@ from starlette.responses import PlainTextResponse
 async def health_check(request):
     return PlainTextResponse("Roblox Horror Mystery Server is healthy!", status_code=200)
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "3000"))
+    )
