@@ -155,6 +155,10 @@ Gunakan bahasa Indonesia yang menarik.
 Hindari judul yang menyesatkan.
 """
 
+from starlette.responses import PlainTextResponse
 
+@mcp.custom_route("/", methods=["GET"])
+async def health_check(request):
+    return PlainTextResponse("Roblox Horror Mystery Server is healthy!", status_code=200)
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
